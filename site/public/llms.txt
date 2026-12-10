@@ -1,0 +1,14 @@
+# WAFA
+
+> A weather app for Android. Temperature, the next 24 hours, eight days, live rain radar and a 4x1 home screen widget. No ads, no accounts, no tracking, no location permission. Free and open source (MIT).
+
+## Pages
+
+- [Home](https://wafa-forecast.vercel.app/): features, screenshots and download
+- [Privacy](https://wafa-forecast.vercel.app/privacy/): what stays on the phone and what is sent over the internet
+
+## Project
+
+- [Source code](https://github.com/gitakoos/WAFA): Kotlin, Jetpack Compose, MIT license
+- [Download](https://github.com/gitakoos/WAFA/releases/latest): Android 8.0 or newer, APK
+- Weather data: Open-Meteo (CC BY 4.0). Radar: RainViewer. Map: Esri, OpenStreetMap contributors.

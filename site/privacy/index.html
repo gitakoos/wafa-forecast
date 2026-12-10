@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="What the WAFA weather app keeps on your phone and what it sends over the internet." />
+    <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/outfit-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://wafa-forecast.vercel.app/privacy/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WAFA" />
+    <meta property="og:title" content="Privacy, WAFA" />
+    <meta property="og:description" content="What the WAFA weather app keeps on your phone and what it sends over the internet." />
+    <meta property="og:url" content="https://wafa-forecast.vercel.app/privacy/" />
+    <meta property="og:image" content="https://wafa-forecast.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="WAFA weather app screenshot" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Privacy, WAFA" />
+    <meta name="twitter:description" content="What the WAFA weather app keeps on your phone and what it sends over the internet." />
+    <meta name="twitter:image" content="https://wafa-forecast.vercel.app/og.png" />
+    <title>Privacy, WAFA</title>
+  </head>
+  <body>
+    <header id="site-header" class="site-header"></header>
+    <main class="prose">
+      <h1>Privacy</h1>
+      <p class="lead">
+        This page describes what the WAFA app for Android keeps on your phone and what it sends over the internet.
+        It is based on the app's source code.
+      </p>
+
+      <section aria-labelledby="summary">
+        <h2 id="summary">Summary</h2>
+        <ul>
+          <li>There is no account and no sign-in.</li>
+          <li>There are no ads, no analytics, no crash reporting and no tracking. The app includes no library for any of these.</li>
+          <li>The developer runs no server. The app only talks to the weather, radar and map services listed below.</li>
+          <li>The app does not ask for your location. You add cities by searching for them by name.</li>
+          <li>The developer receives none of your data, so there is nothing to sell or share.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="device">
+        <h2 id="device">What stays on your device</h2>
+        <p>The app keeps the following in its private storage on the phone:</p>
+        <ul>
+          <li>your cities (name, region, country and coordinates) and which one is selected</li>
+          <li>the order of the cards and which cards are hidden, for each city</li>
+          <li>the language you picked</li>
+          <li>the last forecast downloaded for each city and the list of recent radar images, so the app has something to show before it refreshes</li>
+          <li>map tiles in the app's cache, reused for up to seven days before they are downloaded again</li>
+        </ul>
+        <p>
+          The app turns off Android backup and device-to-device transfer, so this data is not copied off the phone
+          that way. Uninstalling the app removes all of it.
+        </p>
+      </section>
+
+      <section aria-labelledby="sent">
+        <h2 id="sent">What the app sends and to whom</h2>
+        <div class="table-wrap">
+          <table class="services">
+            <thead>
+              <tr>
+                <th scope="col">Service</th>
+                <th scope="col">Purpose</th>
+                <th scope="col">What is sent</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Open-Meteo<span class="host">api.open-meteo.com</span></th>
+                <td data-label="Purpose">Forecast</td>
+                <td data-label="What is sent">The latitude and longitude of the city, not of your phone</td>
+              </tr>
+              <tr>
+                <th scope="row">Open-Meteo<span class="host"><span>geocoding-api.</span><span>open-meteo.com</span></span></th>
+                <td data-label="Purpose">City search</td>
+                <td data-label="What is sent">The text you type in the search field, once it has at least two characters, and the app's language</td>
+              </tr>
+              <tr>
+                <th scope="row">RainViewer<span class="host">api.rainviewer.com and its tile server</span></th>
+                <td data-label="Purpose">Rain radar</td>
+                <td data-label="What is sent">A request for the list of recent radar images, then requests for radar tiles in the area shown on the map</td>
+              </tr>
+              <tr>
+                <th scope="row">Esri<span class="host">services.arcgisonline.com</span></th>
+                <td data-label="Purpose">Map and place names under the radar</td>
+                <td data-label="What is sent">Requests for map tiles around each of your cities and in the area shown on the map</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          A tile request contains only the zoom level and the tile's position, which shows roughly which area is on
+          the map. Map and radar tile requests name the app by its package name, eu.akoos.weather. As with any
+          internet connection, each service also sees your IP address.
+        </p>
+        <p>
+          A new forecast is downloaded when you pull to refresh, and when you open the app or switch city if the
+          saved one is more than five minutes old. The radar list is refreshed when it is more than ten minutes old.
+        </p>
+        <p>
+          Country outlines on the radar come from Natural Earth and are built into the app, so drawing them needs no
+          connection. Under the radar the app shows the credit line "Radar: RainViewer · Map: Esri, OpenStreetMap
+          contributors".
+        </p>
+        <p>
+          The links in Settings (website, source code, support, translations) open in your browser only when you tap
+          them.
+        </p>
+      </section>
+
+      <section aria-labelledby="widget">
+        <h2 id="widget">The widget</h2>
+        <p>
+          The home screen widget shows the selected city's temperature, weather icon and name, with the time and
+          date. It uses the forecast the app has already saved. If that is more than 15 minutes old when Android
+          updates the widget, it downloads a new one from Open-Meteo with the same coordinates. Tapping the widget
+          opens the app.
+        </p>
+      </section>
+
+      <section aria-labelledby="permissions">
+        <h2 id="permissions">Permissions</h2>
+        <ul>
+          <li><strong>Internet</strong>, to download forecasts, radar and maps.</li>
+          <li><strong>Network state</strong>, to see whether the phone is online.</li>
+          <li>
+            <strong>Wake lock, run at startup and foreground service</strong>, added by Android's WorkManager
+            library, which the widget uses for its updates.
+          </li>
+        </ul>
+        <p>
+          Android grants these at install without asking. The app requests no location, contacts, storage, camera
+          or microphone access.
+        </p>
+      </section>
+
+      <section aria-labelledby="third-parties">
+        <h2 id="third-parties">Third-party services</h2>
+        <p>Open-Meteo, RainViewer and Esri handle requests under their own terms:</p>
+        <ul>
+          <li><a href="https://open-meteo.com/en/terms" rel="noopener">Open-Meteo terms</a></li>
+          <li><a href="https://rainviewer.com/privacy.html" rel="noopener">RainViewer privacy policy</a></li>
+          <li><a href="https://www.esri.com/en-us/privacy/overview" rel="noopener">Esri privacy</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="contact">
+        <h2 id="contact">Contact and source</h2>
+        <p>
+          WAFA is open source under the MIT License. The code is at
+          <a href="https://github.com/gitakoos/WAFA" rel="noopener">github.com/gitakoos/WAFA</a>, where everything on
+          this page can be checked.
+        </p>
+      </section>
+
+      <p class="updated">Last updated: 10 December 2026</p>
+    </main>
+    <footer id="site-footer" class="site-footer"></footer>
+    <script type="module" src="/src/privacy.ts"></script>
+  </body>
+</html>

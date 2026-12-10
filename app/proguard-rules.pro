@@ -1,0 +1,4 @@
+-keepattributes *Annotation*, InnerClasses
+-dontwarn org.osmdroid.**
+-keep class * extends androidx.room.RoomDatabase { *; }
+-keep class androidx.work.** { *; }

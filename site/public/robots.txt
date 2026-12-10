@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wafa-forecast.vercel.app/sitemap.xml

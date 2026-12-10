@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Időjárás</string>
+    <string name="widget_preview_city">Budapest</string>
+    <string name="widget_description">Hőmérséklet és város</string>
+
+    <string name="onboarding_title">Melyik városban vagy?</string>
+    <string name="search_hint">Város neve</string>
+    <string name="search_empty">Nincs találat</string>
+    <string name="search_failed">A keresés nem sikerült</string>
+    <string name="add_city">Új város</string>
+    <string name="remove_city">Város törlése</string>
+
+    <string name="loading">Betöltés…</string>
+    <string name="no_data">Nincs adat. Húzd lefelé a frissítéshez.</string>
+    <string name="feels_like">Hőérzet %1$s</string>
+    <string name="updated">%1$s</string>
+    <string name="refresh_failed">A frissítés nem sikerült, az utolsó adatok látszanak.</string>
+
+    <string name="cond_clear_day">Napos</string>
+    <string name="cond_clear_night">Derült</string>
+    <string name="cond_partly">Részben felhős</string>
+    <string name="cond_cloudy">Felhős</string>
+    <string name="cond_fog">Ködös</string>
+    <string name="cond_drizzle">Szitálás</string>
+    <string name="cond_rain">Esős</string>
+    <string name="cond_snow">Havas</string>
+    <string name="cond_thunder">Zivatar</string>
+
+    <string name="sentence_clear">Ma derült, napos idő várható.</string>
+    <string name="sentence_partly">Ma részben felhős idő várható.</string>
+    <string name="sentence_cloudy">Ma felhős idő várható.</string>
+    <string name="sentence_fog">Ma ködös idő várható.</string>
+    <string name="sentence_drizzle">Ma szitáló eső várható.</string>
+    <string name="sentence_rain">Ma esős idő várható.</string>
+    <string name="sentence_snow">Ma havazás várható.</string>
+    <string name="sentence_thunder">Ma zivatar várható.</string>
+    <string name="sentence_range">A legmagasabb hőmérséklet %1$d°, a legalacsonyabb %2$d° lesz.</string>
+
+    <string name="sunrise">Napkelte</string>
+    <string name="sunset">Napnyugta</string>
+
+    <string name="daily_title">8 napos előrejelzés</string>
+    <string name="yesterday">Tegnap</string>
+    <string name="today">Ma</string>
+
+    <string name="radar_title">Radar</string>
+
+    <string name="detail_uv">UV-index</string>
+    <string name="detail_wind">Szél</string>
+    <string name="detail_dew_point">Harmatpont</string>
+    <string name="detail_pressure">Légnyomás</string>
+    <string name="detail_visibility">Látótávolság</string>
+    <string name="detail_humidity">Páratartalom</string>
+    <string name="none">–</string>
+    <string name="unit_kmh">%1$d km/h</string>
+    <string name="unit_hpa">%1$d hPa</string>
+    <string name="unit_km">%1$.1f km</string>
+    <string name="gusts">lökés %1$d</string>
+    <string name="uv_low">Alacsony</string>
+    <string name="uv_moderate">Mérsékelt</string>
+    <string name="uv_high">Magas</string>
+    <string name="uv_very_high">Nagyon magas</string>
+    <string name="uv_extreme">Extrém</string>
+
+    <string name="settings">Beállítások</string>
+    <string name="settings_language">Nyelv</string>
+    <string name="translation_help">Rossz a fordítás? Segíts javítani</string>
+    <string name="settings_cities">Városok</string>
+    <string name="all_cities">Összes város</string>
+    <string name="settings_widget">Widget</string>
+    <string name="add_widget">Widget a kezdőképernyőre</string>
+    <string name="creator_title">Készítő</string>
+    <string name="website">Weboldal</string>
+    <string name="app_website">Az app weboldala</string>
+    <string name="source_code">Forráskód</string>
+    <string name="licenses_title">Licencek</string>
+    <string name="license_app_title">Ez az app</string>
+    <string name="license_app">MIT licenc</string>
+    <string name="license_copyright" translatable="false">© 2026 Akoos</string>
+    <string name="licenses_data">Adatok és térképek</string>
+    <string name="licenses_libraries">Könyvtárak</string>
+    <string name="radar_attribution">Radar: RainViewer · Térkép: Esri, OpenStreetMap közreműködők</string>
+    <string name="creator_name" translatable="false">Akoos</string>
+    <string name="support">Az app támogatása</string>
+    <string name="customize_cards">Kártyák testreszabása</string>
+    <string name="card_hourly">Óránkénti előrejelzés</string>
+    <string name="done">Kész</string>
+    <string name="reset_layout">Alapállapot</string>
+    <string name="sentence_amount">Kb. %1$s mm csapadék várható.</string>
+    <string name="customize_widget">Widget testreszabása</string>
+    <string name="widget_style_title">Widget stílusa</string>
+    <string name="widget_follow_theme">Rendszertéma követése</string>
+    <string name="widget_color">Szín</string>
+    <string name="widget_opacity">Háttér átlátszósága</string>
+    <string name="reset_widget">Alapértelmezett</string>
+</resources>
