@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M57.50,40.00a10.50,10.50 0 1,1 21.00,0a10.50,10.50 0 1,1 -21.00,0z"
+        android:fillColor="#FFB84D" />
+    <path
+        android:pathData="M68.00,25.00L68.00,20.00M78.61,29.39L82.14,25.86M83.00,40.00L88.00,40.00M78.61,50.61L82.14,54.14M68.00,55.00L68.00,60.00M57.39,50.61L53.86,54.14M53.00,40.00L48.00,40.00M57.39,29.39L53.86,25.86"
+        android:strokeColor="#FFB84D"
+        android:strokeWidth="3.4"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M50.00,57.49a6.51,6.51 0 1,1 13.02,0a6.51,6.51 0 1,1 -13.02,0zM72.98,57.49a6.51,6.51 0 1,1 13.02,0a6.51,6.51 0 1,1 -13.02,0zM51.15,50.98a9.19,9.19 0 1,1 18.38,0a9.19,9.19 0 1,1 -18.38,0zM68.00,53.28a7.28,7.28 0 1,1 14.55,0a7.28,7.28 0 1,1 -14.55,0zM56.51,50.98H79.49V64.00H56.51z"
+        android:fillColor="#000000"
+        android:strokeColor="#000000" android:strokeWidth="6.4" android:strokeLineJoin="round" />
+    <path
+        android:pathData="M50.00,57.49a6.51,6.51 0 1,1 13.02,0a6.51,6.51 0 1,1 -13.02,0zM72.98,57.49a6.51,6.51 0 1,1 13.02,0a6.51,6.51 0 1,1 -13.02,0zM51.15,50.98a9.19,9.19 0 1,1 18.38,0a9.19,9.19 0 1,1 -18.38,0zM68.00,53.28a7.28,7.28 0 1,1 14.55,0a7.28,7.28 0 1,1 -14.55,0zM56.51,50.98H79.49V64.00H56.51z"
+        android:fillColor="#7C8294" />
+    <path
+        android:pathData="M24.00,71.32a8.68,8.68 0 1,1 17.36,0a8.68,8.68 0 1,1 -17.36,0zM54.64,71.32a8.68,8.68 0 1,1 17.36,0a8.68,8.68 0 1,1 -17.36,0zM25.53,62.64a12.26,12.26 0 1,1 24.51,0a12.26,12.26 0 1,1 -24.51,0zM48.00,65.70a9.70,9.70 0 1,1 19.40,0a9.70,9.70 0 1,1 -19.40,0zM32.68,62.64H63.32V80.00H32.68z"
+        android:fillColor="#000000"
+        android:strokeColor="#000000" android:strokeWidth="6.4" android:strokeLineJoin="round" />
+    <path
+        android:pathData="M24.00,71.32a8.68,8.68 0 1,1 17.36,0a8.68,8.68 0 1,1 -17.36,0zM54.64,71.32a8.68,8.68 0 1,1 17.36,0a8.68,8.68 0 1,1 -17.36,0zM25.53,62.64a12.26,12.26 0 1,1 24.51,0a12.26,12.26 0 1,1 -24.51,0zM48.00,65.70a9.70,9.70 0 1,1 19.40,0a9.70,9.70 0 1,1 -19.40,0zM32.68,62.64H63.32V80.00H32.68z"
+        android:fillColor="#FFFFFF" />
+</vector>
