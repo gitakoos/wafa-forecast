@@ -17,11 +17,11 @@ export const urls = {
   home: base,
   features: `${base}#features`,
   download: `${base}#download`,
-  releases: "https://github.com/gitakoos/WAFA/releases/latest",
+  releases: "https://github.com/gitakoos/wafa-forecast/releases/latest",
   privacy: `${base}privacy/`,
-  source: "https://github.com/gitakoos/WAFA",
+  source: "https://github.com/gitakoos/wafa-forecast",
   support: "https://buymeacoffee.com/akoos",
-  license: "https://github.com/gitakoos/WAFA/blob/dev/LICENSE",
+  license: "https://github.com/gitakoos/wafa-forecast/blob/main/LICENSE",
 };
 
 const navLinks: Link[] = [
