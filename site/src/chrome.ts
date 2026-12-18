@@ -22,6 +22,7 @@ export const urls = {
   source: "https://github.com/gitakoos/wafa-forecast",
   support: "https://buymeacoffee.com/akoos",
   license: "https://github.com/gitakoos/wafa-forecast/blob/main/LICENSE",
+  fontLicense: `${base}fonts/OFL.txt`,
 };
 
 const navLinks: Link[] = [
@@ -44,6 +45,7 @@ const footerColumns: { title: string; links: Link[] }[] = [
     links: [
       { label: "Source", href: urls.source },
       { label: "MIT License", href: urls.license },
+      { label: "Font license", href: urls.fontLicense },
     ],
   },
 ];

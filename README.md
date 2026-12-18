@@ -56,6 +56,7 @@ The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 - Radar: [RainViewer](https://www.rainviewer.com)
 - Map tiles: Esri World Dark Gray, built on OpenStreetMap contributors data under the ODbL
 - Country borders: Natural Earth, public domain
+- Website font: Outfit, SIL Open Font License 1.1, see `site/public/fonts/OFL.txt`
 - Libraries: Jetpack Compose, Glance, Kotlin, kotlinx.coroutines, kotlinx.serialization, OkHttp and osmdroid, all Apache 2.0
 
 The app itself is released under the [MIT License](LICENSE).
