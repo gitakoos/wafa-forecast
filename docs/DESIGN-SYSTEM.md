@@ -20,6 +20,16 @@ One accent only. No gradients, no shadows.
 ## Spacing and shape
 Spacing: 4 / 8 / 12 / 16 / 24 / 32 dp. Card radius 16 dp, bottom bar `barHeight` 72 dp, status fade 48 dp, list row `rowHeight` 56 dp, pill radius full. Page padding 16 dp.
 
+Line and gap: `hairline` 1 dp for dividers and swatch outlines, `thumbBorder` 2 dp for picker thumbs, `spaceHalf` 2 dp for the gap between the umbrella and its percentage.
+
+Glyph sizes: `glyphXs` 12, `glyphSm` 18, `glyphMd` 20, `glyphLg` 22, `glyphXl` 24 (default), `glyph2xl` 32, `glyph3xl` 40 dp.
+
+Pill and rows: `pillHeight` 48 dp, `pillElevation` 14 dp, `eyeButton` 28 dp, `dayNameWidth` 48 dp, `dayTempWidth` 40 dp, `radarCardHeight` 340 dp.
+
+Skeleton blocks: `skeletonTempWidth` 160 and `skeletonTempHeight` 76, `skeletonLabelWidth` 120 and `skeletonLabelHeight` 20, `skeletonHourlyHeight` 172, `skeletonDailyHeight` 388, `skeletonRadarHeight` 412, `skeletonTileHeight` 104 dp.
+
+Widget: `widgetRadius` 20 dp, `widgetIcon` 40 dp, `widgetTempSize` 22 sp, `widgetCitySize` 13 sp; padding is `space3` and the icon gap `space2`.
+
 ## Components (`ui/components`)
 - `CityPill`: top left, city name, opens the city sheet. Plain text at the top of the page; once the list scrolls it fades into a soft glass pill (translucent white gradient, gradient hairline, shadow).
 - `BottomFade`: black fade behind the bottom bar, an arch that rises at both buttons and dips in the middle, transparent at the top and fully black at the bottom edge. The bar hides while scrolling down and returns on any upward scroll.

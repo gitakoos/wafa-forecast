@@ -14,9 +14,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.shape.RoundedCornerShape
 import kotlin.coroutines.cancellation.CancellationException
+import eu.akoos.weather.ui.theme.Tokens
 
 private const val MIN_SCALE = 0.9f
 private const val MIN_ALPHA = 0.6f
@@ -41,6 +41,6 @@ fun PredictiveBack(onBack: () -> Unit, modifier: Modifier = Modifier, content: @
                 scaleY = scale
                 alpha = 1f - (1f - MIN_ALPHA) * progress
             }
-            .clip(RoundedCornerShape((progress * 32).dp)),
+            .clip(RoundedCornerShape(Tokens.space8 * progress)),
     ) { content() }
 }

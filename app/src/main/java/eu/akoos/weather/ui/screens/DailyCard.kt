@@ -16,7 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import eu.akoos.weather.R
 import eu.akoos.weather.domain.DailyEntry
 import eu.akoos.weather.ui.components.WeatherCard
@@ -50,15 +49,15 @@ private fun DayRow(day: DailyEntry, today: LocalDate) {
     val nameColor = if (past) Tokens.fgMuted else Tokens.fgPrimary
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(name, style = Tokens.body, color = nameColor, modifier = Modifier.weight(1f))
-        WeatherGlyph(glyphFor(day.condition, isDay = true), size = 20.dp)
+        WeatherGlyph(glyphFor(day.condition, isDay = true), size = Tokens.glyphMd)
         Text(
             if (day.rainChance > 0) "${day.rainChance}%" else "",
             style = Tokens.label,
             color = Tokens.accent,
             textAlign = TextAlign.End,
-            modifier = Modifier.width(48.dp).padding(end = Tokens.space2),
+            modifier = Modifier.width(Tokens.dayNameWidth).padding(end = Tokens.space2),
         )
-        Text(day.min.degrees(), style = Tokens.body, color = Tokens.fgMuted, textAlign = TextAlign.End, modifier = Modifier.width(40.dp))
-        Text(day.max.degrees(), style = Tokens.body, color = nameColor, textAlign = TextAlign.End, modifier = Modifier.width(40.dp))
+        Text(day.min.degrees(), style = Tokens.body, color = Tokens.fgMuted, textAlign = TextAlign.End, modifier = Modifier.width(Tokens.dayTempWidth))
+        Text(day.max.degrees(), style = Tokens.body, color = nameColor, textAlign = TextAlign.End, modifier = Modifier.width(Tokens.dayTempWidth))
     }
 }

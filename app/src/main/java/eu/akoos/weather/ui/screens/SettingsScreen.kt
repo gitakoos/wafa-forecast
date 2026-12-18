@@ -76,8 +76,8 @@ import kotlinx.coroutines.launch
 private const val WEBSITE_URL = "https://akoos.eu"
 private const val APP_SITE_URL = "https://wafa-forecast.vercel.app"
 private const val SUPPORT_URL = "https://buymeacoffee.com/akoos"
-private const val SOURCE_URL = "https://github.com/gitakoos/WAFA"
-private const val TRANSLATION_URL = "https://github.com/gitakoos/WAFA#translations"
+private const val SOURCE_URL = "https://github.com/gitakoos/wafa-forecast"
+private const val TRANSLATION_URL = "https://github.com/gitakoos/wafa-forecast#translations"
 
 @Composable
 fun SettingsScreen(
@@ -112,7 +112,7 @@ fun SettingsScreen(
             RowDivider()
             ListRow(onClick = { uriHandler.openUri(TRANSLATION_URL) }) {
                 Text(stringResource(R.string.translation_help), style = Tokens.body, color = Tokens.fgPrimary, modifier = Modifier.weight(1f))
-                WeatherGlyph(Glyph.Chevron, size = 20.dp, color = Tokens.fgMuted, modifier = Modifier.rotate(-90f))
+                WeatherGlyph(Glyph.Chevron, size = Tokens.glyphMd, color = Tokens.fgMuted, modifier = Modifier.rotate(-90f))
             }
         }
 
@@ -127,7 +127,7 @@ fun SettingsScreen(
                     Text(stringResource(R.string.customize_cards), style = Tokens.body, color = Tokens.fgPrimary, modifier = Modifier.weight(1f))
                     Text(currentCity, style = Tokens.body, color = Tokens.fgMuted)
                     Spacer(Modifier.size(Tokens.space1))
-                    WeatherGlyph(Glyph.Chevron, size = 20.dp, color = Tokens.fgMuted, modifier = Modifier.rotate(-90f))
+                    WeatherGlyph(Glyph.Chevron, size = Tokens.glyphMd, color = Tokens.fgMuted, modifier = Modifier.rotate(-90f))
                 }
             }
         }
@@ -138,7 +138,7 @@ fun SettingsScreen(
                 RowDivider()
                 ListRow(onClick = onWidgetStyle) {
                     Text(stringResource(R.string.customize_widget), style = Tokens.body, color = Tokens.fgPrimary, modifier = Modifier.weight(1f))
-                    WeatherGlyph(Glyph.Chevron, size = 20.dp, color = Tokens.fgMuted, modifier = Modifier.rotate(-90f))
+                    WeatherGlyph(Glyph.Chevron, size = Tokens.glyphMd, color = Tokens.fgMuted, modifier = Modifier.rotate(-90f))
                 }
                 RowDivider()
                 ListRow(onClick = {
@@ -146,7 +146,7 @@ fun SettingsScreen(
                         GlanceAppWidgetManager(context).requestPinGlanceAppWidget(WeatherWidgetReceiver::class.java)
                     }
                 }) {
-                    WeatherGlyph(Glyph.Plus, size = 20.dp, color = Tokens.accent)
+                    WeatherGlyph(Glyph.Plus, size = Tokens.glyphMd, color = Tokens.accent)
                     Spacer(Modifier.size(Tokens.space3))
                     Text(stringResource(R.string.add_widget), style = Tokens.body, color = Tokens.accent)
                 }
@@ -162,15 +162,15 @@ fun SettingsScreen(
             RowDivider()
             ValueRow(stringResource(R.string.app_website), "wafa-forecast.vercel.app") { uriHandler.openUri(APP_SITE_URL) }
             RowDivider()
-            ValueRow(stringResource(R.string.source_code), "github.com/gitakoos/WAFA") { uriHandler.openUri(SOURCE_URL) }
+            ValueRow(stringResource(R.string.source_code), "github.com/gitakoos/wafa-forecast") { uriHandler.openUri(SOURCE_URL) }
         }
 
         Group(null) {
             ListRow(onClick = { uriHandler.openUri(SUPPORT_URL) }) {
-                WeatherGlyph(Glyph.Coffee, size = 22.dp, color = Tokens.accent)
+                WeatherGlyph(Glyph.Coffee, size = Tokens.glyphLg, color = Tokens.accent)
                 Spacer(Modifier.size(Tokens.space3))
                 Text(stringResource(R.string.support), style = Tokens.body, color = Tokens.fgPrimary, modifier = Modifier.weight(1f))
-                WeatherGlyph(Glyph.Chevron, size = 20.dp, color = Tokens.fgMuted, modifier = Modifier.rotate(-90f))
+                WeatherGlyph(Glyph.Chevron, size = Tokens.glyphMd, color = Tokens.fgMuted, modifier = Modifier.rotate(-90f))
             }
         }
 
@@ -223,7 +223,7 @@ internal fun WidgetPreview(current: CityWeather?, city: String?, style: WidgetSt
     ) {
         val conditions = current?.forecast?.current
         if (conditions != null) {
-            WeatherGlyph(glyphFor(conditions.condition, conditions.isDay), size = 40.dp, color = text)
+            WeatherGlyph(glyphFor(conditions.condition, conditions.isDay), size = Tokens.glyph3xl, color = text)
             Spacer(Modifier.size(Tokens.space3))
             Column {
                 Text(conditions.temperature.degrees(), style = Tokens.title, color = text)
@@ -276,7 +276,7 @@ internal fun SettingsPage(title: String, onClose: () -> Unit, content: @Composab
                 Text(title, style = Tokens.title, color = Tokens.fgPrimary, modifier = Modifier.weight(1f).padding(horizontal = Tokens.space2))
                 WeatherGlyph(
                     Glyph.Close,
-                    size = 24.dp,
+                    size = Tokens.glyphXl,
                     modifier = Modifier.clickable(onClick = onClose).padding(Tokens.space2),
                 )
             }
@@ -323,7 +323,7 @@ private fun LanguageDropdown(current: String, onPick: (String) -> Unit) {
             Text(stringResource(R.string.settings_language), style = Tokens.body, color = Tokens.fgPrimary, modifier = Modifier.weight(1f))
             Text(languageName(current), style = Tokens.body, color = Tokens.fgMuted)
             Spacer(Modifier.size(Tokens.space1))
-            WeatherGlyph(Glyph.Chevron, size = 20.dp, color = Tokens.fgMuted)
+            WeatherGlyph(Glyph.Chevron, size = Tokens.glyphMd, color = Tokens.fgMuted)
         }
         Box(Modifier.align(Alignment.TopEnd).padding(end = Tokens.space4)) {
             DropdownMenu(

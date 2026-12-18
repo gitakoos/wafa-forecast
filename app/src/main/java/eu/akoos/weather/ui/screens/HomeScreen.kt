@@ -101,7 +101,6 @@ import eu.akoos.weather.ui.updatedLabel
 import eu.akoos.weather.ui.components.PredictiveBack
 import eu.akoos.weather.ui.theme.Tokens
 
-private const val PILL_HEIGHT_DP = 48
 private const val SLIDE_MS = 280
 private const val BAR_MS = 260
 private const val PREFETCH_DELAY_MS = 4000L
@@ -308,7 +307,7 @@ fun HomeScreen(
                     Text(stringResource(R.string.add_city), style = Tokens.title, color = Tokens.fgPrimary, modifier = Modifier.weight(1f))
                     WeatherGlyph(
                         Glyph.Close,
-                        size = 24.dp,
+                        size = Tokens.glyphXl,
                         modifier = Modifier.clickable(onClick = close).padding(Tokens.space2),
                     )
                 }
@@ -327,7 +326,7 @@ fun HomeScreen(
                 RadarHost(controller, interactive = true, modifier = Modifier.fillMaxSize())
                 WeatherGlyph(
                     Glyph.Close,
-                    size = 24.dp,
+                    size = Tokens.glyphXl,
                     modifier = Modifier
                         .align(TopEnd)
                         .statusBarsPadding()
@@ -433,7 +432,7 @@ private fun CityPage(
             horizontalArrangement = Arrangement.spacedBy(Tokens.space3),
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                Row(Modifier.height(PILL_HEIGHT_DP.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.height(Tokens.pillHeight).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         city.name,
                         style = Tokens.title.copy(fontWeight = FontWeight.Medium),
@@ -489,7 +488,7 @@ private fun CurrentBlock(forecast: Forecast, fetchedAtMillis: Long, refreshFaile
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(current.temperature.degrees(), style = Tokens.display, color = Tokens.fgPrimary)
             Spacer(Modifier.width(Tokens.space6))
-            WeatherGlyph(glyphFor(current.condition, current.isDay), size = 32.dp)
+            WeatherGlyph(glyphFor(current.condition, current.isDay), size = Tokens.glyph2xl)
             Spacer(Modifier.width(Tokens.space3))
             Text(conditionLabel(current.condition, current.isDay), style = Tokens.title, color = Tokens.fgPrimary)
         }

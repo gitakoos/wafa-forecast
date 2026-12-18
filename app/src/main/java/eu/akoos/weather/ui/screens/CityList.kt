@@ -33,7 +33,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import eu.akoos.weather.R
 import eu.akoos.weather.data.City
@@ -108,7 +107,7 @@ fun <T> ReorderableColumn(
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .height(Tokens.rowHeight - 1.dp)
+                        .height(Tokens.rowHeight - Tokens.hairline)
                         .then(if (onClickItem != null) Modifier.clickable { onClickItem(item) } else Modifier),
                     verticalAlignment = Alignment.CenterVertically,
                 ) { row(item, handle) }
@@ -122,7 +121,7 @@ fun <T> ReorderableColumn(
 fun RowScope.GripHandle(handle: Modifier) {
     WeatherGlyph(
         Glyph.Grip,
-        size = 24.dp,
+        size = Tokens.glyphXl,
         color = Tokens.fgMuted,
         modifier = Modifier.padding(start = Tokens.space3).then(handle).padding(Tokens.space2),
     )
@@ -156,7 +155,7 @@ fun CityRows(
         Text(city.name, style = Tokens.body, color = Tokens.fgPrimary, modifier = Modifier.weight(1f))
         WeatherGlyph(
             Glyph.Close,
-            size = 20.dp,
+            size = Tokens.glyphMd,
             color = Tokens.fgMuted,
             modifier = Modifier
                 .clickable(onClickLabel = stringResource(R.string.remove_city)) { onRemove(city.id) }
@@ -168,7 +167,7 @@ fun CityRows(
 @Composable
 fun NewCityRow(onClick: () -> Unit) {
     ListRow(onClick = onClick) {
-        WeatherGlyph(Glyph.Plus, size = 20.dp, color = Tokens.accent)
+        WeatherGlyph(Glyph.Plus, size = Tokens.glyphMd, color = Tokens.accent)
         Spacer(Modifier.size(Tokens.space3))
         Text(stringResource(R.string.add_city), style = Tokens.body, color = Tokens.accent)
     }
@@ -181,7 +180,7 @@ fun AllCitiesGroup(count: Int, onClick: () -> Unit) {
             Text(stringResource(R.string.all_cities), style = Tokens.body, color = Tokens.fgPrimary, modifier = Modifier.weight(1f))
             Text("$count", style = Tokens.body, color = Tokens.fgMuted)
             Spacer(Modifier.size(Tokens.space1))
-            WeatherGlyph(Glyph.Chevron, size = 20.dp, color = Tokens.fgMuted, modifier = Modifier.rotate(-90f))
+            WeatherGlyph(Glyph.Chevron, size = Tokens.glyphMd, color = Tokens.fgMuted, modifier = Modifier.rotate(-90f))
         }
     }
 }

@@ -32,7 +32,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import eu.akoos.weather.data.Card
 import eu.akoos.weather.ui.components.Glyph
@@ -45,7 +44,6 @@ private const val LIFT_SCALE = 1.03f
 private const val HIDDEN_ALPHA = 0.4f
 private const val SCROLL_EDGE_PX = 180
 private const val SCROLL_STEP_PX = 24f
-private val EyeButtonSize = 28.dp
 
 class CardDrag(private val state: LazyGridState) {
     var key by mutableStateOf<String?>(null)
@@ -156,13 +154,13 @@ fun EditableCard(
                 Modifier
                     .align(Alignment.TopEnd)
                     .padding(Tokens.space2)
-                    .size(EyeButtonSize)
+                    .size(Tokens.eyeButton)
                     .clip(CircleShape)
                     .background(Tokens.bg)
                     .clickable(onClick = onToggleHidden),
                 contentAlignment = Alignment.Center,
             ) {
-                WeatherGlyph(if (hidden) Glyph.EyeOff else Glyph.Eye, size = 18.dp, color = Tokens.fgPrimary)
+                WeatherGlyph(if (hidden) Glyph.EyeOff else Glyph.Eye, size = Tokens.glyphSm, color = Tokens.fgPrimary)
             }
         }
     }

@@ -47,7 +47,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import eu.akoos.weather.CityWeather
 import eu.akoos.weather.R
 import eu.akoos.weather.data.DEFAULT_WIDGET_COLOR
@@ -61,7 +60,6 @@ import eu.akoos.weather.ui.components.HexField
 import eu.akoos.weather.ui.components.ListRow
 import eu.akoos.weather.ui.theme.Tokens
 
-private val UNSELECTED_BORDER = 1.dp
 
 @Composable
 fun WidgetStyleScreen(
@@ -140,7 +138,7 @@ private fun ColorCircle(rgb: Int, onClick: () -> Unit) {
             .size(Tokens.swatch)
             .clip(CircleShape)
             .background(Color(0xFF000000.toInt() or rgb))
-            .border(BorderStroke(UNSELECTED_BORDER, Tokens.line), CircleShape)
+            .border(BorderStroke(Tokens.hairline, Tokens.line), CircleShape)
             .clickable(onClick = onClick),
     )
 }

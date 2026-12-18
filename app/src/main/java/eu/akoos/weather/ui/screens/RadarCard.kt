@@ -22,7 +22,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import eu.akoos.weather.R
 import eu.akoos.weather.data.RadarFrames
@@ -62,7 +61,6 @@ import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Polygon
 import org.osmdroid.views.overlay.TilesOverlay
 
-private const val CARD_HEIGHT_DP = 340
 private const val FRAME_MS = 600L
 private const val LAST_FRAME_MS = 1800L
 private const val PRELOAD_MS = 2500L
@@ -243,9 +241,9 @@ fun RadarCard(controller: RadarController, onOpen: () -> Unit, modifier: Modifie
         label = stringResource(R.string.radar_title),
         trailing = controller.frameTime?.epochSecondsHourMinute(),
     ) {
-        Box(Modifier.fillMaxWidth().height(CARD_HEIGHT_DP.dp).clip(RoundedCornerShape(Tokens.space3))) {
-            RadarHost(controller, interactive = false, modifier = Modifier.fillMaxWidth().height(CARD_HEIGHT_DP.dp))
-            Box(Modifier.fillMaxWidth().height(CARD_HEIGHT_DP.dp).clickable(onClick = onOpen))
+        Box(Modifier.fillMaxWidth().height(Tokens.radarCardHeight).clip(RoundedCornerShape(Tokens.space3))) {
+            RadarHost(controller, interactive = false, modifier = Modifier.fillMaxWidth().height(Tokens.radarCardHeight))
+            Box(Modifier.fillMaxWidth().height(Tokens.radarCardHeight).clickable(onClick = onOpen))
         }
         Text(
             stringResource(R.string.radar_attribution),

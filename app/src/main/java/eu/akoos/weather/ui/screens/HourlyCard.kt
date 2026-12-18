@@ -29,7 +29,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import eu.akoos.weather.R
 import eu.akoos.weather.domain.Forecast
 import eu.akoos.weather.domain.HourlyEntry
@@ -82,13 +81,13 @@ private fun HourColumn(hour: HourlyEntry.Hour, width: Dp) {
     Column(Modifier.width(width), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(hour.time.hourMinute(), style = Tokens.caption, color = Tokens.fgMuted)
         Spacer(Modifier.height(Tokens.space2))
-        WeatherGlyph(glyphFor(hour.condition, hour.isDay), size = 22.dp)
+        WeatherGlyph(glyphFor(hour.condition, hour.isDay), size = Tokens.glyphLg)
         Spacer(Modifier.height(Tokens.space2))
         Text(hour.temperature.degrees(), style = Tokens.body, color = Tokens.fgPrimary)
         Spacer(Modifier.height(Tokens.space2))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            WeatherGlyph(Glyph.Umbrella, size = 12.dp)
-            Spacer(Modifier.width(2.dp))
+            WeatherGlyph(Glyph.Umbrella, size = Tokens.glyphXs)
+            Spacer(Modifier.width(Tokens.spaceHalf))
             Text(
                 "${hour.rainChance}%",
                 style = Tokens.caption,
@@ -106,7 +105,7 @@ private fun SunColumn(sun: HourlyEntry.Sun, width: Dp) {
         Text(sun.time.hourMinute(), style = Tokens.caption, color = Tokens.fgMuted)
         Spacer(Modifier.height(Tokens.space2))
         val tint = if (sun.rising) Tokens.sunrise else Tokens.sunset
-        WeatherGlyph(if (sun.rising) Glyph.Sunrise else Glyph.Sunset, size = 22.dp, color = tint)
+        WeatherGlyph(if (sun.rising) Glyph.Sunrise else Glyph.Sunset, size = Tokens.glyphLg, color = tint)
         Spacer(Modifier.height(Tokens.space2))
         Text(
             stringResource(if (sun.rising) R.string.sunrise else R.string.sunset),
@@ -119,13 +118,12 @@ private fun SunColumn(sun: HourlyEntry.Sun, width: Dp) {
     }
 }
 
-private val FadeWidth = 24.dp
 
 private fun Modifier.horizontalFade(state: LazyListState): Modifier = this
     .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
     .drawWithContent {
         drawContent()
-        val width = FadeWidth.toPx()
+        val width = Tokens.space6.toPx()
         if (state.canScrollForward) {
             drawRect(
                 brush = Brush.horizontalGradient(listOf(Color.Black, Color.Transparent), startX = size.width - width, endX = size.width),

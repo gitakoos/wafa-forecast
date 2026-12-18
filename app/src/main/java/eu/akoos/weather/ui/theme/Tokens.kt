@@ -43,6 +43,35 @@ object Tokens {
     val barHeight = 72.dp
     val statusFade = 48.dp
 
+    val spaceHalf = 2.dp
+    val hairline = 1.dp
+    val thumbBorder = 2.dp
+    val glyphXs = 12.dp
+    val glyphSm = 18.dp
+    val glyphMd = 20.dp
+    val glyphLg = 22.dp
+    val glyphXl = 24.dp
+    val glyph2xl = 32.dp
+    val glyph3xl = 40.dp
+    val pillHeight = 48.dp
+    val pillElevation = 14.dp
+    val eyeButton = 28.dp
+    val dayNameWidth = 48.dp
+    val dayTempWidth = 40.dp
+    val radarCardHeight = 340.dp
+    val skeletonTempWidth = 160.dp
+    val skeletonTempHeight = 76.dp
+    val skeletonLabelWidth = 120.dp
+    val skeletonLabelHeight = 20.dp
+    val skeletonHourlyHeight = 172.dp
+    val skeletonDailyHeight = 388.dp
+    val skeletonRadarHeight = 412.dp
+    val skeletonTileHeight = 104.dp
+    val widgetRadius = 20.dp
+    val widgetIcon = 40.dp
+    val widgetTempSize = 22.sp
+    val widgetCitySize = 13.sp
+
     val display = TextStyle(fontSize = 72.sp, fontWeight = FontWeight.Light, lineHeight = 76.sp)
     val title = TextStyle(fontSize = 17.sp, fontWeight = FontWeight.Medium, lineHeight = 22.sp)
     val body = TextStyle(fontSize = 14.sp, lineHeight = 20.sp)

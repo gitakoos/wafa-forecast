@@ -19,7 +19,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import eu.akoos.weather.ui.theme.Tokens
 
 @Composable
@@ -77,7 +76,7 @@ fun BarButton(glyph: Glyph, onClick: () -> Unit, modifier: Modifier = Modifier) 
     Box(
         modifier.size(Tokens.barButton).clip(CircleShape).clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
-    ) { WeatherGlyph(glyph, size = 24.dp) }
+    ) { WeatherGlyph(glyph, size = Tokens.glyphXl) }
 }
 
 @Composable

@@ -44,7 +44,6 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import eu.akoos.weather.ui.theme.Tokens
 
 @Composable
@@ -92,10 +91,10 @@ fun CityPill(
     val blurs = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     Box(
         modifier
-            .height(48.dp)
+            .height(Tokens.pillHeight)
             .onGloballyPositioned { origin = it.positionInRoot() }
             .shadow(
-                elevation = 14.dp * glass,
+                elevation = Tokens.pillElevation * glass,
                 shape = CircleShape,
                 ambientColor = Color.Black,
                 spotColor = Color.Black,
@@ -131,7 +130,7 @@ fun CityPill(
                         ),
                     )
                     .border(
-                        1.dp,
+                        Tokens.hairline,
                         Brush.verticalGradient(
                             listOf(
                                 Color.White.copy(alpha = 0.34f * glass),

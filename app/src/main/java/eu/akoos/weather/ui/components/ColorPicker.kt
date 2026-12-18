@@ -55,7 +55,6 @@ import eu.akoos.weather.ui.theme.Tokens
 
 private const val FULL_HUE = 360f
 private const val HEX_LENGTH = 6
-private val THUMB_BORDER = 2.dp
 private val HUE_STOPS = listOf(0f, 60f, 120f, 180f, 240f, 300f, 360f).map { rgbColor(hsvToRgb(it, 1f, 1f)) }
 
 private fun rgbColor(rgb: Int) = Color(0xFF000000.toInt() or rgb)
@@ -80,7 +79,7 @@ fun ColorPickerDialog(initial: Int, onPick: (Int) -> Unit, onDismiss: () -> Unit
             SaturationValueSquare(hsv) { s, v -> set(floatArrayOf(hsv[0], s, v)) }
             HueBar(hsv[0]) { set(floatArrayOf(it, hsv[1], hsv[2])) }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Tokens.space3)) {
-                Box(Modifier.size(Tokens.swatch).clip(CircleShape).background(rgbColor(rgb)).border(1.dp, Tokens.line, CircleShape))
+                Box(Modifier.size(Tokens.swatch).clip(CircleShape).background(rgbColor(rgb)).border(Tokens.hairline, Tokens.line, CircleShape))
                 HexField(rgb) { set(rgbToHsv(it)) }
                 Box(Modifier.weight(1f))
                 Text(
@@ -120,7 +119,7 @@ private fun SaturationValueSquare(hsv: FloatArray, onChange: (Float, Float) -> U
                 Modifier
                     .offset(x = (size.width * hsv[1]).toDp() - thumb / 2, y = (size.height * (1f - hsv[2])).toDp() - thumb / 2)
                     .size(thumb)
-                    .border(THUMB_BORDER, Color.White, CircleShape),
+                    .border(Tokens.thumbBorder, Color.White, CircleShape),
             )
         }
     }
@@ -150,7 +149,7 @@ private fun HueBar(hue: Float, onHue: (Float) -> Unit) {
                 .offset(x = x)
                 .width(thumb)
                 .fillMaxHeight()
-                .border(THUMB_BORDER, Color.White, RoundedCornerShape(Tokens.radiusCard)),
+                .border(Tokens.thumbBorder, Color.White, RoundedCornerShape(Tokens.radiusCard)),
         )
     }
 }

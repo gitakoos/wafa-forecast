@@ -11,8 +11,6 @@ import android.widget.RemoteViews
 import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.Image
@@ -53,6 +51,7 @@ import eu.akoos.weather.data.withOpacity
 import eu.akoos.weather.domain.Condition
 import eu.akoos.weather.ui.degrees
 import java.io.File
+import eu.akoos.weather.ui.theme.Tokens
 
 class WeatherWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
@@ -70,27 +69,27 @@ private fun WidgetContent(snapshot: WidgetSnapshot?, style: WidgetStyle) {
         GlanceModifier
             .fillMaxSize()
             .background(backgroundColor(style))
-            .cornerRadius(WIDGET_RADIUS)
-            .padding(horizontal = WIDGET_PADDING)
+            .cornerRadius(Tokens.widgetRadius)
+            .padding(horizontal = Tokens.space3)
             .clickable(actionStartActivity(Intent(LocalContext.current, MainActivity::class.java))),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (snapshot == null) {
-            Text("–", style = TextStyle(color = white, fontSize = 22.sp))
+            Text("–", style = TextStyle(color = white, fontSize = Tokens.widgetTempSize))
         } else {
             val current = snapshot.forecast.current
             Image(
                 provider = ImageProvider(iconFor(current.condition, current.isDay)),
                 contentDescription = null,
-                modifier = GlanceModifier.size(40.dp),
+                modifier = GlanceModifier.size(Tokens.widgetIcon),
             )
-            Spacer(GlanceModifier.width(8.dp))
+            Spacer(GlanceModifier.width(Tokens.space2))
             Column {
                 Text(
                     current.temperature.degrees(),
-                    style = TextStyle(color = white, fontSize = 22.sp, fontWeight = FontWeight.Bold),
+                    style = TextStyle(color = white, fontSize = Tokens.widgetTempSize, fontWeight = FontWeight.Bold),
                 )
-                Text(snapshot.cityName, style = TextStyle(color = muted, fontSize = 13.sp))
+                Text(snapshot.cityName, style = TextStyle(color = muted, fontSize = Tokens.widgetCitySize))
             }
         }
         Box(GlanceModifier.defaultWeight(), contentAlignment = Alignment.CenterEnd) {
@@ -99,8 +98,6 @@ private fun WidgetContent(snapshot: WidgetSnapshot?, style: WidgetStyle) {
     }
 }
 
-private val WIDGET_RADIUS = 20.dp
-private val WIDGET_PADDING = 12.dp
 
 private fun backgroundColor(style: WidgetStyle): ColorProvider =
     if (style.followTheme) {

@@ -21,7 +21,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.unit.dp
 import eu.akoos.weather.ui.theme.Tokens
 
 private const val PULSE_MS = 900
@@ -37,15 +36,15 @@ fun HomeSkeleton() {
         label = "skeletonPulse",
     )
     Column(Modifier.alpha(pulse), verticalArrangement = Arrangement.spacedBy(Tokens.space4)) {
-        Box(Modifier.width(160.dp).height(76.dp).block())
-        Box(Modifier.width(120.dp).height(20.dp).block())
-        Box(Modifier.fillMaxWidth().height(172.dp).block())
-        Box(Modifier.fillMaxWidth().height(388.dp).block())
-        Box(Modifier.fillMaxWidth().height(412.dp).block())
+        Box(Modifier.width(Tokens.skeletonTempWidth).height(Tokens.skeletonTempHeight).block())
+        Box(Modifier.width(Tokens.skeletonLabelWidth).height(Tokens.skeletonLabelHeight).block())
+        Box(Modifier.fillMaxWidth().height(Tokens.skeletonHourlyHeight).block())
+        Box(Modifier.fillMaxWidth().height(Tokens.skeletonDailyHeight).block())
+        Box(Modifier.fillMaxWidth().height(Tokens.skeletonRadarHeight).block())
         repeat(3) {
             Row(horizontalArrangement = Arrangement.spacedBy(Tokens.space3)) {
-                Box(Modifier.weight(1f).height(104.dp).block())
-                Box(Modifier.weight(1f).height(104.dp).block())
+                Box(Modifier.weight(1f).height(Tokens.skeletonTileHeight).block())
+                Box(Modifier.weight(1f).height(Tokens.skeletonTileHeight).block())
             }
         }
     }

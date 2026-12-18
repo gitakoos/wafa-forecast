@@ -18,7 +18,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import eu.akoos.weather.domain.Condition
 import eu.akoos.weather.ui.theme.Tokens
 
@@ -71,7 +70,7 @@ private object Paths {
 fun WeatherGlyph(
     glyph: Glyph,
     modifier: Modifier = Modifier,
-    size: Dp = 24.dp,
+    size: Dp = Tokens.glyphXl,
     color: Color = Tokens.fgPrimary,
     accent: Color = Tokens.accent,
 ) {
